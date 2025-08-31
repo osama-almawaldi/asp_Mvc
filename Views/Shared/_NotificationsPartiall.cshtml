@@ -1,0 +1,41 @@
+﻿
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
+@* ============================ Messages ============================ *@
+@if (TempData["success"] != null)
+{
+    <script>
+        toastr.success('@TempData["success"]', 'تمام يا فندم');
+    </script>
+}
+
+@if (TempData["no_tamam"] != null)
+{
+    <script>
+        toastr.error('@TempData["no_tamam"]', 'مش تمام يا فندم');
+    </script>
+}
+
+@if (TempData["Add"] != null)
+{
+    <script>
+        toastr.success('@TempData["Add"]', 'تمت الإضافة يا فندم');
+    </script>
+}
+
+@if (TempData["Edit"] != null)
+{
+    <script>
+        toastr.info('@TempData["Edit"]', 'تم التعديل بنجاح');
+    </script>
+}
+
+@if (TempData["Remove"] != null)
+{
+    <script>
+        toastr.warning('@TempData["Remove"]', 'تم الحذف بنجاح');
+    </script>
+}
+@* ================================================================= *@

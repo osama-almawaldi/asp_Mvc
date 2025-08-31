@@ -1,0 +1,49 @@
+﻿@model Bootcamp2_AspMVC.Models.Employee
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Employee</h1>
+
+@* ➕ Add Success *@
+@if (TempData["Add"] != null)
+{
+    <script>
+        toastr.success('@TempData["Add"]', 'تمت الإضافة يا فندم');
+    </script>
+}
+    <div asp-validation-summary="All"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">First Name:</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Last Name:</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email:</label>
+        <input asp-for="Email" type="email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">Phone Number:</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Salary" class="form-label">Salary:</label>
+        <input asp-for="Salary" class="form-control" />
+    </div>
+
+    <hr />
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+

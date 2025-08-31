@@ -1,0 +1,38 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Delete";
+}
+
+@if (TempData["Delete"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Delete"]
+    </div>
+}
+
+<h1>Delete Employee</h1>
+
+<form asp-action="Delete" method="post">
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">First Name:</label>
+        <input asp-for="FirstName" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Last Name:</label>
+        <input asp-for="LastName" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email:</label>
+        <input asp-for="Email" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">Phone Number:</label>
+        <input asp-for="PhoneNumber" type="number" class="form-control" readonly />
+    </div>
+
+    <hr />
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>
